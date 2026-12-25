@@ -48,7 +48,7 @@ public enum CGAThemes: String, CaseIterable, PaletteProvider {
 }
 
 public extension UIColor {
-    enum CGA: CaseIterable {
+    enum CGA {
 #if canImport(UIKit)
         public static let blue: UIColor         = #uiColor(0x0000AA)
         public static let blueShadow: UIColor   = #uiColor(0x0000FF)

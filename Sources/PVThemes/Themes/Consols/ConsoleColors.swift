@@ -14,7 +14,7 @@ import AppKit
 import HexColors
 
 public extension UIColor {
-    enum ConsoleColors: CaseIterable {
+    enum ConsoleColors {
 #if canImport(UIKit)
         public static let xboxLightGreen: UIColor       = #uiColor(0x77bb44)
         public static let xboxMediumGreen: UIColor      = #uiColor(0x2ca243)

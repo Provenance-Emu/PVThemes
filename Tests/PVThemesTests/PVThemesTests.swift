@@ -11,6 +11,15 @@ import UIKit
 import XCTest
 
 class PVThemesTests: XCTestCase {
+    func testNamespaceColorLists() {
+        let cga = UIColor.CGA.allCases
+        let console = UIColor.ConsoleColors.allCases
+        XCTAssertEqual(cga.count, 14)
+        XCTAssertEqual(cga.first, UIColor.CGA.blue)
+        XCTAssertEqual(console.count, 16)
+        XCTAssertEqual(console.first, UIColor.ConsoleColors.xboxLightGreen)
+    }
+
     func testPremiumPaletteTextContrast() {
         let palettes = CGAThemes.allCases.map(\.palette) + [ProvenanceThemes.retrowave.palette]
         for palette in palettes {
