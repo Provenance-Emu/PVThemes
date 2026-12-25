@@ -13,5 +13,5 @@ jobs:
         run: |
           set -euo pipefail
           udid=$(xcrun simctl list devices available -j | jq -er '[.devices[] | .[] | select(.name | startswith("iPhone"))][0].udid')
-          xcodebuild test -scheme PVThemes-Package -destination "id=$udid" \
+          xcodebuild test -skipMacroValidation -scheme PVThemes-Package -destination "id=$udid" \
             -only-testing:PVThemesTests/PVThemesTests/testNamespaceColorLists CODE_SIGNING_ALLOWED=NO
