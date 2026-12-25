@@ -6,7 +6,12 @@ permissions:
   contents: read
 jobs:
   package:
-    runs-on: macos-26
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v4
-      - run: xcodebuild -scheme PVThemes-Package -destination "generic/platform=iOS Simulator" CODE_SIGNING_ALLOWED=NO build-for-testing
+      - name: Exercise the palette suite
+        run: |
+          set -euo pipefail
+          udid=$(xcrun simctl list devices available -j | jq -er '[.devices[] | .[] | select(.name | startswith("iPhone"))][0].udid')
+          xcodebuild test -skipMacroValidation -scheme PVThemes-Package -destination "id=$udid" \
+            -only-testing:PVThemesTests CODE_SIGNING_ALLOWED=NO

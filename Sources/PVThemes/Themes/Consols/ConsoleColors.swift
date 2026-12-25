@@ -14,7 +14,7 @@ import AppKit
 import HexColors
 
 public extension UIColor {
-    enum ConsoleColors: CaseIterable {
+    enum ConsoleColors {
 #if canImport(UIKit)
         public static let xboxLightGreen: UIColor       = #uiColor(0x77bb44)
         public static let xboxMediumGreen: UIColor      = #uiColor(0x2ca243)
@@ -63,9 +63,14 @@ public extension UIColor {
         
         public static let gameboyGold: UIColor          = #nsColor(0x9ca04c)
         public static let gameboyGrey: UIColor          = #nsColor(0x717286)
-        public static let gameboyLightGrey: UIColor     = #nsColor(0xdd6d7)
+        public static let gameboyLightGrey: UIColor     = #nsColor(0xdad6d7)
         public static let gameboyBlack: UIColor         = #nsColor(0x010105)
         public static let gameboyRed: UIColor           = #nsColor(0xad1035)
 #endif
     }
 }
+
+#if !canImport(UIKit)
+// AppKit has no custom allCases array. Preserve its original synthesized conformance.
+extension UIColor.ConsoleColors: CaseIterable {}
+#endif

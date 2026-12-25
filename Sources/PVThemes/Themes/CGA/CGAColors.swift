@@ -48,7 +48,7 @@ public enum CGAThemes: String, CaseIterable, PaletteProvider {
 }
 
 public extension UIColor {
-    enum CGA: CaseIterable {
+    enum CGA {
 #if canImport(UIKit)
         public static let blue: UIColor         = #uiColor(0x0000AA)
         public static let blueShadow: UIColor   = #uiColor(0x0000FF)
@@ -72,7 +72,8 @@ public extension UIColor {
         public static let purpleShadow: UIColor = #uiColor(0x6B1383)
 
         static public var allCases: [UIColor] {
-            [.CGA.blue, .CGA.blueShadow, .CGA.cyan, .CGA.cyanShadow, .CGA.green, .CGA.greenShadow, .CGA.magenta, .CGA.magentaShadow, .CGA.red, .CGA.redShadow, .CGA.yellow, .CGA.yellowShadow, .CGA.purple, .CGA.purpleShadow]
+            [.CGA.blue, .CGA.blueShadow, .CGA.cyan, .CGA.cyanShadow, .CGA.green, .CGA.greenShadow,
+             .CGA.magenta, .CGA.magentaShadow, .CGA.red, .CGA.redShadow, .CGA.yellow, .CGA.yellowShadow, .CGA.purple, .CGA.purpleShadow]
         }
 
         static public func random() -> UIColor {
@@ -102,6 +103,11 @@ public extension UIColor {
 #endif
     }
 }
+
+#if !canImport(UIKit)
+// AppKit has no custom allCases array. Preserve its original synthesized conformance.
+extension UIColor.CGA: CaseIterable {}
+#endif
 
 public struct CGAGreenThemePalette: UXThemePalette, Codable, Sendable, Hashable {
 
