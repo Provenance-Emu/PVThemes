@@ -1,10 +1,15 @@
 // swift-tools-version:6.0
 // The swift-tools-version declares the minimum version of Swift required to build this package.
+import Foundation
 import PackageDescription
+
+// The binary covers iOS, tvOS, their simulators and Mac Catalyst.
+let prebuilt = ProcessInfo.processInfo.environment["PV_THEMES_BINARY"] == "1"
+let modules = prebuilt ? ["PVThemesLink"] : ["PVThemes"]
 
 let package = Package(
     name: "PVThemes",
-    platforms: [
+    platforms: prebuilt ? [.iOS(.v17), .tvOS(.v17), .macCatalyst(.v17)] : [
         .iOS(.v17),
         .tvOS(.v17),
         .watchOS(.v9),
@@ -15,15 +20,15 @@ let package = Package(
     products: [
         .library(
             name: "PVThemes",
-            targets: ["PVThemes"]),
+            targets: modules),
          .library(
              name: "PVThemes-Dynamic",
              type: .dynamic,
-             targets: ["PVThemes"]),
+             targets: modules),
          .library(
              name: "PVThemes-Static",
              type: .static,
-             targets: ["PVThemes"])
+             targets: modules)
     ],
 
     dependencies: [
@@ -34,7 +39,24 @@ let package = Package(
     ],
 
     // MARK: - Targets
-    targets: [
+    targets: (prebuilt ? [
+        .binaryTarget(
+            name: "PVThemes",
+            url: "https://github.com/Provenance-Emu/PVThemes/releases/download/1.0.0/PVThemes.xcframework.zip",
+            checksum: "d6ac0c6f04683af9fa753f199f8a723d0c0303dffd84774df4bc487cfe0ebe32"
+        ),
+        .target(name: "PVThemesPrivacy", resources: [.copy("PrivacyInfo.xcprivacy")]),
+        .target(
+            name: "PVThemesLink",
+            dependencies: [
+                "PVThemes",
+                "PVThemesPrivacy",
+                "PVLogging",
+                .product(name: "PVSettings", package: "PVCoreSDK"),
+                "HexColors",
+            ]
+        )
+    ] : [
         // MARK: - PVThemes
         .target(
             name: "PVThemes",
@@ -57,7 +79,7 @@ let package = Package(
                 "PVThemes"
             ]
         )
-    ],
+    ]),
     swiftLanguageModes: [.v5, .v6],
     cLanguageStandard: .gnu11,
     cxxLanguageStandard: .gnucxx20
