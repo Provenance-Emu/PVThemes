@@ -6,12 +6,12 @@ permissions:
   contents: read
 jobs:
   package:
-    runs-on: macos-26
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v4
-      - name: Build test targets and exercise the palette lists
+      - name: Exercise the palette suite
         run: |
           set -euo pipefail
           udid=$(xcrun simctl list devices available -j | jq -er '[.devices[] | .[] | select(.name | startswith("iPhone"))][0].udid')
           xcodebuild test -skipMacroValidation -scheme PVThemes-Package -destination "id=$udid" \
-            -only-testing:PVThemesTests/PVThemesTests/testNamespaceColorLists CODE_SIGNING_ALLOWED=NO
+            -only-testing:PVThemesTests CODE_SIGNING_ALLOWED=NO
