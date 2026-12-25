@@ -1,0 +1,12 @@
+name: PVThemes
+on:
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -scheme PVThemes-Package -destination "generic/platform=iOS Simulator" CODE_SIGNING_ALLOWED=NO build-for-testing
