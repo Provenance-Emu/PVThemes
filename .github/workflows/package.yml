@@ -1,7 +1,7 @@
 name: PVThemes
 on:
-  push:
-    tags: ['*.*.*']
+  release:
+    types: [published]
   workflow_dispatch:
   pull_request:
 permissions:
@@ -27,7 +27,7 @@ jobs:
             -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO \
             PV_DISTRIBUTE_PVThemes=YES 'BUILD_LIBRARY_FOR_DISTRIBUTION=$(PV_DISTRIBUTE_$(PRODUCT_MODULE_NAME):default=NO)'
       - name: Test the published binary through SwiftPM
-        if: startsWith(github.ref, 'refs/tags/')
+        if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/')
         env:
           PV_THEMES_BINARY: '1'
         run: bash Scripts/test-binary.sh

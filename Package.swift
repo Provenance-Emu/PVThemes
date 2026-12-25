@@ -9,7 +9,7 @@ let modules = prebuilt ? ["PVThemesLink"] : ["PVThemes"]
 
 let package = Package(
     name: "PVThemes",
-    platforms: [
+    platforms: prebuilt ? [.iOS(.v17), .tvOS(.v17), .macCatalyst(.v17)] : [
         .iOS(.v17),
         .tvOS(.v17),
         .watchOS(.v9),
