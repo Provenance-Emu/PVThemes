@@ -18,6 +18,8 @@ class PVThemesTests: XCTestCase {
         XCTAssertEqual(cga.first, UIColor.CGA.blue)
         XCTAssertEqual(console.count, 16)
         XCTAssertEqual(console.first, UIColor.ConsoleColors.xboxLightGreen)
+        XCTAssertTrue(cga.contains(UIColor.CGA.random()))
+        XCTAssertTrue(console.contains(UIColor.ConsoleColors.random()))
     }
 
     func testPremiumPaletteTextContrast() {
