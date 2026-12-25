@@ -63,7 +63,7 @@ public extension UIColor {
         
         public static let gameboyGold: UIColor          = #nsColor(0x9ca04c)
         public static let gameboyGrey: UIColor          = #nsColor(0x717286)
-        public static let gameboyLightGrey: UIColor     = #nsColor(0xdd6d7)
+        public static let gameboyLightGrey: UIColor     = #nsColor(0xdad6d7)
         public static let gameboyBlack: UIColor         = #nsColor(0x010105)
         public static let gameboyRed: UIColor           = #nsColor(0xad1035)
 #endif
