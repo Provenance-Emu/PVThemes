@@ -9,3 +9,6 @@ set `PV_THEMES_BINARY=1` during package resolution and the build to use the stat
 PVThemes XCFramework from release 1.0.0. Keep the SwiftPM product dependency
 so its resource bundle and SDK dependencies are included. Unset the variable
 and resolve from a clean build directory to return to source.
+
+Use the release tag's commit SHA with SwiftPM's `revision:` requirement.
+SwiftPM rejects `exact:` and `from:` while PVCoreSDK is pinned by revision.
