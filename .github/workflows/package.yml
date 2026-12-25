@@ -3,6 +3,11 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Published tag to check with the current consumer
+        type: string
+        required: false
   pull_request:
 permissions:
   contents: read
@@ -27,7 +32,8 @@ jobs:
             -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO \
             PV_DISTRIBUTE_PVThemes=YES 'BUILD_LIBRARY_FOR_DISTRIBUTION=$(PV_DISTRIBUTE_$(PRODUCT_MODULE_NAME):default=NO)'
       - name: Test the published binary through SwiftPM
-        if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/')
+        if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/') || inputs.release_tag != ''
         env:
+          RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
           PV_THEMES_BINARY: '1'
-        run: bash Scripts/test-binary.sh
+        run: GITHUB_REF_NAME="$RELEASE_TAG" bash Scripts/test-binary.sh
