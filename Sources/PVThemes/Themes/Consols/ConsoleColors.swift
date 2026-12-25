@@ -69,3 +69,8 @@ public extension UIColor {
 #endif
     }
 }
+
+#if !canImport(UIKit)
+// AppKit has no custom allCases array. Preserve its original synthesized conformance.
+extension UIColor.ConsoleColors: CaseIterable {}
+#endif

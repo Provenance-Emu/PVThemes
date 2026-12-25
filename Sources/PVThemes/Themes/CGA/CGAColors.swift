@@ -104,6 +104,11 @@ public extension UIColor {
     }
 }
 
+#if !canImport(UIKit)
+// AppKit has no custom allCases array. Preserve its original synthesized conformance.
+extension UIColor.CGA: CaseIterable {}
+#endif
+
 public struct CGAGreenThemePalette: UXThemePalette, Codable, Sendable, Hashable {
 
     public var name: String { "CGA Green" }
