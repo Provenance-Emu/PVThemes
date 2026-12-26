@@ -33,7 +33,7 @@ let package = Package(
 
     dependencies: [
         .package(url: "https://github.com/Provenance-Emu/PVLogging.git", .upToNextMinor(from: "1.0.1")),
-        .package(url: "https://github.com/Provenance-Emu/PVCoreSDK.git", revision: "9248e05e2560f88a521ad55a3f672a73ca655459"),
+        .package(url: "https://github.com/Provenance-Emu/PVCoreSDK.git", revision: "f72064c26dbf21e9dd8ecec3ec6360b3aa7174d0"),
 
         .package(url: "https://github.com/JoeMatt/HexColors.git", revision: "aeb67ac2a893606f5ec4f4a4a7dd1a9f1697c220"),
     ],
