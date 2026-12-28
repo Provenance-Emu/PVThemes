@@ -23,6 +23,14 @@ class PVThemesTests: XCTestCase {
         XCTAssertTrue(ThemeManager.palette(for: dark).dark)
     }
 
+    func testGrayscaleColorEncoding() throws {
+        let white = try XCTUnwrap(CodableColor(uiColor: .white))
+        XCTAssertEqual(white.red, 1, accuracy: 0.001)
+        XCTAssertEqual(white.green, 1, accuracy: 0.001)
+        XCTAssertEqual(white.blue, 1, accuracy: 0.001)
+        XCTAssertEqual(white.alpha, 1, accuracy: 0.001)
+    }
+
     func testAppKitPaletteAndColorAdjustments() {
         XCTAssertFalse(ProvenanceThemes.light.palette.dark)
         XCTAssertTrue(ProvenanceThemes.dark.palette.dark)
@@ -83,6 +91,12 @@ class PVThemesTests: XCTestCase {
         var red: CGFloat = 0
         var green: CGFloat = 0
         var blue: CGFloat = 0
+        #if os(macOS)
+        guard let color = color.usingColorSpace(.sRGB) else {
+            XCTFail("Cannot measure contrast outside RGB")
+            return 0
+        }
+        #endif
         color.getRed(&red, green: &green, blue: &blue, alpha: nil)
         func linear(_ component: CGFloat) -> CGFloat {
             component <= 0.04045 ? component / 12.92 : pow((component + 0.055) / 1.055, 2.4)
