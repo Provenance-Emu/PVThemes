@@ -8,6 +8,8 @@
 
 #if canImport(UIKit)
 @_exported import UIKit.UIColor
+#else
+import AppKit
 #endif
 
 public extension UIColor {

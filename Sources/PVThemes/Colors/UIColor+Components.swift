@@ -5,6 +5,8 @@
 //  Created by Joseph Mattiello on 10/7/24.
 //
 
+import Foundation
+
 extension FloatingPoint {
     
     /// Clamps a floating point to a range
@@ -16,6 +18,16 @@ extension FloatingPoint {
 }
 
 public extension UIColor {
+    private func readHSBA(_ hue: inout CGFloat, saturation: inout CGFloat, brightness: inout CGFloat, alpha: inout CGFloat) -> Bool {
+        #if canImport(UIKit)
+        return getHue(&hue, saturation: &saturation, brightness: &brightness, alpha: &alpha)
+        #else
+        guard let rgb = usingColorSpace(.sRGB) else { return false }
+        rgb.getHue(&hue, saturation: &saturation, brightness: &brightness, alpha: &alpha)
+        return true
+        #endif
+    }
+
     
     /// Subtracts from the alphe of the current UIColor
     /// Also takes a negative value or you can use `addSaturation()`
@@ -36,7 +48,7 @@ public extension UIColor {
         var alpha: CGFloat = 0
         
         // Get the current color components
-        if self.getHue(&hue, saturation: &saturation, brightness: &brightness, alpha: &alpha) {
+        if readHSBA(&hue, saturation: &saturation, brightness: &brightness, alpha: &alpha) {
             // Create a new color with the adjusted saturation
             // It is also range bound from 0 to 1
             let newAlpha = (alpha + adjustment).clamped(to: 0...1)
@@ -66,7 +78,7 @@ public extension UIColor {
         var alpha: CGFloat = 0
         
         // Get the current color components
-        if self.getHue(&hue, saturation: &saturation, brightness: &brightness, alpha: &alpha) {
+        if readHSBA(&hue, saturation: &saturation, brightness: &brightness, alpha: &alpha) {
             // Create a new color with the adjusted saturation
             // It is also range bound from 0 to 1
             let newBrightness = (brightness + adjustment).clamped(to: 0...1)
@@ -96,7 +108,7 @@ public extension UIColor {
         var alpha: CGFloat = 0
         
         // Get the current color components
-        if self.getHue(&hue, saturation: &saturation, brightness: &brightness, alpha: &alpha) {
+        if readHSBA(&hue, saturation: &saturation, brightness: &brightness, alpha: &alpha) {
             // Create a new color with the adjusted saturation
             // It is also range bound from 0 to 1
             let newSaturation = (saturation + adjustment).clamped(to: 0...1)
@@ -117,7 +129,7 @@ public extension UIColor {
         var alpha: CGFloat = 0
         
         // Get the current color components
-        if self.getHue(&hue, saturation: &saturation, brightness: &brightness, alpha: &alpha) {
+        if readHSBA(&hue, saturation: &saturation, brightness: &brightness, alpha: &alpha) {
             // Create a new color with the adjusted saturation
             return UIColor(hue: hue, saturation: newSaturation, brightness: brightness, alpha: alpha)
         }
@@ -136,7 +148,7 @@ public extension UIColor {
         var alpha: CGFloat = 0
         
         // Get the current color components
-        if self.getHue(&hue, saturation: &saturation, brightness: &brightness, alpha: &alpha) {
+        if readHSBA(&hue, saturation: &saturation, brightness: &brightness, alpha: &alpha) {
             // Create a new color with the adjusted brightness
             return UIColor(hue: hue, saturation: saturation, brightness: newBrighness, alpha: alpha)
         }
@@ -155,7 +167,7 @@ public extension UIColor {
         var alpha: CGFloat = 0
         
         // Get the current color components
-        if self.getHue(&hue, saturation: &saturation, brightness: &brightness, alpha: &alpha) {
+        if readHSBA(&hue, saturation: &saturation, brightness: &brightness, alpha: &alpha) {
             // Create a new color with the adjusted hue
             return UIColor(hue: newHue, saturation: saturation, brightness: brightness, alpha: alpha)
         }

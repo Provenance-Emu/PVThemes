@@ -67,7 +67,8 @@ let package = Package(
             ],
             resources: [.copy("PrivacyInfo.xcprivacy")],
             linkerSettings: [
-                .linkedFramework("UIKit"),
+                .linkedFramework("UIKit", .when(platforms: [.iOS, .tvOS, .macCatalyst, .visionOS, .watchOS])),
+                .linkedFramework("AppKit", .when(platforms: [.macOS])),
                 .linkedFramework("SwiftUI")
             ]
         ),

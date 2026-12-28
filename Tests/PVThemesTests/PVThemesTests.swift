@@ -7,10 +7,31 @@
 //
 
 @testable import PVThemes
+#if canImport(UIKit)
 import UIKit
+#else
+import AppKit
+#endif
 import XCTest
 
 class PVThemesTests: XCTestCase {
+    #if os(macOS)
+    func testAutomaticPaletteUsesEffectiveAppearance() throws {
+        let light = try XCTUnwrap(NSAppearance(named: .aqua))
+        let dark = try XCTUnwrap(NSAppearance(named: .darkAqua))
+        XCTAssertFalse(ThemeManager.palette(for: light).dark)
+        XCTAssertTrue(ThemeManager.palette(for: dark).dark)
+    }
+
+    func testAppKitPaletteAndColorAdjustments() {
+        XCTAssertFalse(ProvenanceThemes.light.palette.dark)
+        XCTAssertTrue(ProvenanceThemes.dark.palette.dark)
+        XCTAssertEqual(ProvenanceThemes.light.palette.menuText, .controlAccentColor)
+        XCTAssertEqual(NSColor.white.subtractAlpha(0.25).alphaComponent, 0.75, accuracy: 0.001)
+    }
+    #endif
+
+    #if canImport(UIKit)
     func testNamespaceColorLists() {
         let cga = UIColor.CGA.allCases
         let console = UIColor.ConsoleColors.allCases
@@ -22,6 +43,7 @@ class PVThemesTests: XCTestCase {
         XCTAssertTrue(console.contains(UIColor.ConsoleColors.random()))
     }
 
+    #endif
     func testPremiumPaletteTextContrast() {
         let palettes = CGAThemes.allCases.map(\.palette) + [ProvenanceThemes.retrowave.palette]
         for palette in palettes {
@@ -46,7 +68,9 @@ class PVThemesTests: XCTestCase {
             XCTAssertNotNil(palette.settingsCellTextDetail, palette.name)
             XCTAssertNotEqual(palette.gameLibraryBackground, palette.gameLibraryCellBackground, palette.name)
             XCTAssertEqual(palette.gameLibraryCellText, palette.settingsCellText, palette.name)
+            #if canImport(UIKit)
             XCTAssertEqual(palette.dark, palette.keyboardAppearance == .dark, palette.name)
+            #endif
         }
     }
 
