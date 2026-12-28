@@ -54,9 +54,15 @@ public final class ThemeManager: ObservableObject {
 
     @MainActor
     public func setCurrentPalette(_ palatte: any UXThemePalette) {
-        // Set new value to obserable variable
-        currentPalette = palatte
-        ThemeManager.applyPalette(palatte)
+        updatePalette(palatte, followsSystem: false)
+    }
+
+    @MainActor
+    func updatePalette(_ palette: any UXThemePalette, followsSystem: Bool) {
+        currentPalette = palette
+        if !followsSystem {
+            ThemeManager.applyPalette(palette)
+        }
         Task { @MainActor in
             UIApplication.shared.refreshAppearance(animated: true)
         }

@@ -102,21 +102,27 @@ public struct CodableColor: Codable {
         return UIColor(red: red, green: green, blue: blue, alpha: alpha)
     }
 
+    #if os(macOS)
+    init?(uiColor: UIColor) {
+        guard let rgb = uiColor.usingColorSpace(.sRGB) else { return nil }
+        red = rgb.redComponent
+        green = rgb.greenComponent
+        blue = rgb.blueComponent
+        alpha = rgb.alphaComponent
+    }
+    #else
     init(uiColor: UIColor) {
         var red: CGFloat = 0
         var green: CGFloat = 0
         var blue: CGFloat = 0
         var alpha: CGFloat = 0
-        #if os(macOS)
-        uiColor.usingColorSpace(.sRGB)?.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
-        #else
         uiColor.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
-        #endif
         self.red = red
         self.green = green
         self.blue = blue
         self.alpha = alpha
     }
+    #endif
 }
 
 //extension UIColor: Codable {

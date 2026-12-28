@@ -23,8 +23,8 @@ class PVThemesTests: XCTestCase {
         XCTAssertTrue(ThemeManager.palette(for: dark).dark)
     }
 
-    func testGrayscaleColorEncoding() {
-        let white = CodableColor(uiColor: .white)
+    func testGrayscaleColorEncoding() throws {
+        let white = try XCTUnwrap(CodableColor(uiColor: .white))
         XCTAssertEqual(white.red, 1, accuracy: 0.001)
         XCTAssertEqual(white.green, 1, accuracy: 0.001)
         XCTAssertEqual(white.blue, 1, accuracy: 0.001)

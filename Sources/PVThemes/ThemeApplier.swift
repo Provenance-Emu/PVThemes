@@ -30,10 +30,10 @@ extension ThemeManager {
         app.appearance = nil
         appearanceObservation = app.observe(\.effectiveAppearance) { _, _ in
             Task { @MainActor in
-                guard case .standard(.auto) = Defaults[.theme] else { return }
+                guard appearanceObservation != nil else { return }
                 let updated = palette(for: NSApplication.shared.effectiveAppearance)
                 guard updated.dark != shared.currentPalette.dark else { return }
-                shared.setCurrentPalette(updated)
+                shared.updatePalette(updated, followsSystem: true)
             }
         }
         return palette(for: app.effectiveAppearance)
@@ -65,7 +65,8 @@ public extension ThemeManager {
             case .auto:
                 // Determine based on system setting
                 #if os(macOS)
-                paletteToApply = followSystemAppearance()
+                shared.updatePalette(followSystemAppearance(), followsSystem: true)
+                return
                 #else
                 paletteToApply = ProvenanceThemes.auto.palette
                 #endif
@@ -112,11 +113,8 @@ public extension ThemeManager {
         configureUIView(palette)
         configureUIWindow(palette)
         #else
-        if case .standard(.auto) = Defaults[.theme] {
-            NSApplication.shared.appearance = nil
-        } else {
-            NSApplication.shared.appearance = NSAppearance(named: palette.dark ? .darkAqua : .aqua)
-        }
+        appearanceObservation = nil
+        NSApplication.shared.appearance = NSAppearance(named: palette.dark ? .darkAqua : .aqua)
         #endif
 
         DLOG("Palette \(palette.name) application completed.")
