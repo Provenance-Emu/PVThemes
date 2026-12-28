@@ -5,7 +5,11 @@
 //  Created by Joseph Mattiello on 10/23/24.
 //
 
+#if canImport(UIKit)
 import UIKit
+#else
+import AppKit
+#endif
 
 public enum ProvenanceThemes: String, CaseIterable, PaletteProvider {
     case `default`
@@ -18,7 +22,12 @@ public enum ProvenanceThemes: String, CaseIterable, PaletteProvider {
         let palette: any UXThemePalette
         switch self {
         case .auto:
-            palette = UITraitCollection.current.userInterfaceStyle == .dark ? DarkThemePalette() : LightThemePalette()
+            #if canImport(UIKit)
+            let isDark = UITraitCollection.current.userInterfaceStyle == .dark
+            #else
+            let isDark = NSAppearance.currentDrawing().bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+            #endif
+            palette = isDark ? DarkThemePalette() : LightThemePalette()
         case .default:
             palette = RetroWaveThemePalette() // UITraitCollection.current.userInterfaceStyle == .dark ? DarkThemePalette() : LightThemePalette()
         case .dark:

@@ -7,7 +7,11 @@
 
 import PVLogging
 import PVSettings
+#if canImport(UIKit)
 import UIKit
+#else
+import AppKit
+#endif
 import Defaults
 
 public extension ThemeManager {
@@ -30,8 +34,7 @@ public extension ThemeManager {
                 paletteToApply = ProvenanceThemes.dark.palette
             case .auto:
                 // Determine based on system setting
-                let isDarkMode = UITraitCollection.current.userInterfaceStyle == .dark
-                paletteToApply = isDarkMode ? ProvenanceThemes.dark.palette : ProvenanceThemes.light.palette
+                paletteToApply = ProvenanceThemes.auto.palette
             }
         case .retrowave:
             paletteToApply = ProvenanceThemes.retrowave.palette
@@ -40,8 +43,7 @@ public extension ThemeManager {
         case .custom:
             paletteToApply = EditableThemePalette(theme: Defaults[.customTheme])
         case .cga(let option):
-            let isDarkMode = UITraitCollection.current.userInterfaceStyle == .dark
-            let autoPalette = isDarkMode ? ProvenanceThemes.dark.palette : ProvenanceThemes.light.palette
+            let autoPalette = ProvenanceThemes.auto.palette
 
             paletteToApply = CGAThemes(rawValue: option.rawValue)?.palette ?? autoPalette
         }
@@ -56,6 +58,7 @@ public extension ThemeManager {
     class func applyPalette(_ palette: any UXThemePalette) {
         DLOG("Setting palette: \(palette)")
 
+        #if canImport(UIKit)
         // Apply theme to various UIKit components
 
         configureActionSheets(palette)
@@ -74,10 +77,18 @@ public extension ThemeManager {
 //        configureUISearchBar(palette)
         configureUIView(palette)
         configureUIWindow(palette)
+        #else
+        if case .standard(.auto) = Defaults[.theme] {
+            NSApplication.shared.appearance = nil
+        } else {
+            NSApplication.shared.appearance = NSAppearance(named: palette.dark ? .darkAqua : .aqua)
+        }
+        #endif
 
         DLOG("Palette \(palette.name) application completed.")
     }
 
+    #if canImport(UIKit)
     /// UINavigation Bar
     /// - Parameter theme: current iOSTheme
     @MainActor
@@ -302,4 +313,5 @@ public extension ThemeManager {
         UIApplication.shared.windows.forEach { $0.overrideUserInterfaceStyle = interfaceStyle }
         DLOG("Interface style: \(interfaceStyle == .dark ? "Dark" : "Light")")
     }
+    #endif
 }

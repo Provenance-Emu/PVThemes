@@ -12,6 +12,13 @@ import UIKit.UIColor
 #else
 import AppKit
 public typealias UIColor = NSColor
+
+extension NSColor {
+    static var systemBackground: NSColor { .windowBackgroundColor }
+    static var secondarySystemBackground: NSColor { .controlBackgroundColor }
+    static var tintColor: NSColor { .controlAccentColor }
+    static var label: NSColor { .labelColor }
+}
 #endif
 
 #if os(tvOS)
