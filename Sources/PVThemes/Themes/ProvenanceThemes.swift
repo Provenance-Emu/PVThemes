@@ -25,7 +25,15 @@ public enum ProvenanceThemes: String, CaseIterable, PaletteProvider {
             #if canImport(UIKit)
             let isDark = UITraitCollection.current.userInterfaceStyle == .dark
             #else
-            let isDark = NSAppearance.currentDrawing().bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+            // NSApplication is main-actor isolated. Background color providers use their drawing context.
+            let isDark: Bool
+            if Thread.isMainThread {
+                isDark = MainActor.assumeIsolated {
+                    ThemeManager.palette(for: NSApplication.shared.effectiveAppearance).dark
+                }
+            } else {
+                isDark = ThemeManager.palette(for: NSAppearance.currentDrawing()).dark
+            }
             #endif
             palette = isDark ? DarkThemePalette() : LightThemePalette()
         case .default:
