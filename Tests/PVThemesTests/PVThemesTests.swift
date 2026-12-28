@@ -16,6 +16,13 @@ import XCTest
 
 class PVThemesTests: XCTestCase {
     #if os(macOS)
+    func testAutomaticPaletteUsesEffectiveAppearance() throws {
+        let light = try XCTUnwrap(NSAppearance(named: .aqua))
+        let dark = try XCTUnwrap(NSAppearance(named: .darkAqua))
+        XCTAssertFalse(ThemeManager.palette(for: light).dark)
+        XCTAssertTrue(ThemeManager.palette(for: dark).dark)
+    }
+
     func testAppKitPaletteAndColorAdjustments() {
         XCTAssertFalse(ProvenanceThemes.light.palette.dark)
         XCTAssertTrue(ProvenanceThemes.dark.palette.dark)

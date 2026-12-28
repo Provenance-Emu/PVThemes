@@ -14,6 +14,33 @@ import AppKit
 #endif
 import Defaults
 
+#if os(macOS)
+@MainActor
+private var appearanceObservation: NSKeyValueObservation?
+
+extension ThemeManager {
+    static func palette(for appearance: NSAppearance) -> any UXThemePalette {
+        appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+            ? ProvenanceThemes.dark.palette : ProvenanceThemes.light.palette
+    }
+
+    @MainActor
+    private static func followSystemAppearance() -> any UXThemePalette {
+        let app = NSApplication.shared
+        app.appearance = nil
+        appearanceObservation = app.observe(\.effectiveAppearance) { _, _ in
+            Task { @MainActor in
+                guard case .standard(.auto) = Defaults[.theme] else { return }
+                let updated = palette(for: NSApplication.shared.effectiveAppearance)
+                guard updated.dark != shared.currentPalette.dark else { return }
+                shared.setCurrentPalette(updated)
+            }
+        }
+        return palette(for: app.effectiveAppearance)
+    }
+}
+#endif
+
 public extension ThemeManager {
     @MainActor
     class func applySavedTheme() {
@@ -25,6 +52,9 @@ public extension ThemeManager {
 
         // Convert the saved theme option to iOSTheme
         let paletteToApply: any UXThemePalette
+        #if os(macOS)
+        appearanceObservation = nil
+        #endif
         switch savedThemeOption {
         case .standard(let option):
             switch option {
@@ -34,7 +64,11 @@ public extension ThemeManager {
                 paletteToApply = ProvenanceThemes.dark.palette
             case .auto:
                 // Determine based on system setting
+                #if os(macOS)
+                paletteToApply = followSystemAppearance()
+                #else
                 paletteToApply = ProvenanceThemes.auto.palette
+                #endif
             }
         case .retrowave:
             paletteToApply = ProvenanceThemes.retrowave.palette
