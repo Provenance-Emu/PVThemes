@@ -11,7 +11,6 @@ import UIKit.UIColor
 #elseif canImport(AppKit)
 import AppKit
 #endif
-import HexColors
 
 // public struct CGAGreenThemePalette: UXThemePalette, Codable, Sendable, Hashable {
 

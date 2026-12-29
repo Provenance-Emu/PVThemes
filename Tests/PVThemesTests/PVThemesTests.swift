@@ -12,9 +12,19 @@ import UIKit
 #else
 import AppKit
 #endif
+import SwiftUI
 import XCTest
 
 class PVThemesTests: XCTestCase {
+    func testPaletteRGBValues() {
+        XCTAssertEqual(UIColor.iOS.blue, UIColor(red: 0, green: 122.0 / 255, blue: 1, alpha: 1))
+        XCTAssertEqual(UIColor.grey.g333, UIColor(red: 0.2, green: 0.2, blue: 0.2, alpha: 1))
+        XCTAssertEqual(UIColor.CGA.blue, UIColor(red: 0, green: 0, blue: 170.0 / 255, alpha: 1))
+        XCTAssertEqual(UIColor.ConsoleColors.psxCyan, UIColor(red: 0, green: 171.0 / 255, blue: 159.0 / 255, alpha: 1))
+        XCTAssertEqual(Color.grey.gEEE, Color(red: 238.0 / 255, green: 238.0 / 255, blue: 238.0 / 255))
+        XCTAssertEqual(Color.iOS.blue, Color(red: 0, green: 122.0 / 255, blue: 1))
+    }
+
     #if os(macOS)
     func testAutomaticPaletteUsesEffectiveAppearance() throws {
         let light = try XCTUnwrap(NSAppearance(named: .aqua))

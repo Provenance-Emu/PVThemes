@@ -6,15 +6,12 @@
 //  Copyright © 2024 Provenance Emu. All rights reserved.
 //
 
-// TODO: Move this to a moudle, use a macro to generate colors
-
 import Foundation
 #if canImport(UIKit)
 import UIKit.UIColor
 #elseif canImport(AppKit)
 import AppKit
 #endif
-import HexColors
 
 public enum CGAThemes: String, CaseIterable, PaletteProvider {
     case blue
@@ -49,28 +46,28 @@ public enum CGAThemes: String, CaseIterable, PaletteProvider {
 
 public extension UIColor {
     enum CGA {
+        public static let blue: UIColor         = UIColor(rgb: 0x0000AA)
+        public static let blueShadow: UIColor   = UIColor(rgb: 0x0000FF)
+
+        public static let cyan: UIColor         = UIColor(rgb: 0x00AAAA)
+        public static let cyanShadow: UIColor   = UIColor(rgb: 0x00FFFF)
+
+        public static let green: UIColor        = UIColor(rgb: 0x00AA00)
+        public static let greenShadow: UIColor  = UIColor(rgb: 0x00FF00)
+
+        public static let magenta: UIColor      = UIColor(rgb: 0xAA00AA)
+        public static let magentaShadow: UIColor = UIColor(rgb: 0xFF00FF)
+
+        public static let red: UIColor          = UIColor(rgb: 0xAA0000)
+        public static let redShadow: UIColor    = UIColor(rgb: 0xFF0000)
+
+        public static let yellow: UIColor       = UIColor(rgb: 0xAAAA00)
+        public static let yellowShadow: UIColor = UIColor(rgb: 0xFFFF00)
+
+        public static let purple: UIColor       = UIColor(rgb: 0xDD33FF)
+        public static let purpleShadow: UIColor = UIColor(rgb: 0x6B1383)
+
 #if canImport(UIKit)
-        public static let blue: UIColor         = #uiColor(0x0000AA)
-        public static let blueShadow: UIColor   = #uiColor(0x0000FF)
-
-        public static let cyan: UIColor         = #uiColor(0x00AAAA)
-        public static let cyanShadow: UIColor   = #uiColor(0x00FFFF)
-
-        public static let green: UIColor        = #uiColor(0x00AA00)
-        public static let greenShadow: UIColor  = #uiColor(0x00FF00)
-
-        public static let magenta: UIColor      = #uiColor(0xAA00AA)
-        public static let magentaShadow: UIColor = #uiColor(0xFF00FF)
-
-        public static let red: UIColor          = #uiColor(0xAA0000)
-        public static let redShadow: UIColor    = #uiColor(0xFF0000)
-
-        public static let yellow: UIColor       = #uiColor(0xAAAA00)
-        public static let yellowShadow: UIColor = #uiColor(0xFFFF00)
-
-        public static let purple: UIColor       = #uiColor(0xDD33FF)
-        public static let purpleShadow: UIColor = #uiColor(0x6B1383)
-
         static public var allCases: [UIColor] {
             [.CGA.blue, .CGA.blueShadow, .CGA.cyan, .CGA.cyanShadow, .CGA.green, .CGA.greenShadow,
              .CGA.magenta, .CGA.magentaShadow, .CGA.red, .CGA.redShadow, .CGA.yellow, .CGA.yellowShadow, .CGA.purple, .CGA.purpleShadow]
@@ -79,27 +76,6 @@ public extension UIColor {
         static public func random() -> UIColor {
             allCases.randomElement()!
         }
-#else
-        public static let blue: UIColor         = #nsColor(0x0000AA)
-        public static let blueShadow: UIColor   = #nsColor(0x0000FF)
-
-        public static let cyan: UIColor         = #nsColor(0x00AAAA)
-        public static let cyanShadow: UIColor   = #nsColor(0x00FFFF)
-
-        public static let green: UIColor        = #nsColor(0x00AA00)
-        public static let greenShadow: UIColor  = #nsColor(0x00FF00)
-
-        public static let magenta: UIColor      = #nsColor(0xAA00AA)
-        public static let magentaShadow: UIColor = #nsColor(0xFF00FF)
-
-        public static let red: UIColor          = #nsColor(0xAA0000)
-        public static let redShadow: UIColor    = #nsColor(0xFF0000)
-
-        public static let yellow: UIColor       = #nsColor(0xAAAA00)
-        public static let yellowShadow: UIColor = #nsColor(0xFFFF00)
-
-        public static let purple: UIColor       = #nsColor(0xDD33FF)
-        public static let purpleShadow: UIColor = #nsColor(0x6B1383)
 #endif
     }
 }
@@ -685,15 +661,4 @@ public struct CGAYellowThemePalette: UXThemePalette, Codable, Sendable, Hashable
     public var segmentedControlSelectedTint: UIColor? { UIColor(rgb: 0xE4C778) }
     public var settingsCellTextDetail: UIColor? { UIColor(rgb: 0xB8BDC9) }
     public var settingsSeperator: UIColor? { UIColor(rgb: 0xF2F3F7).withAlphaComponent(0.14) }
-}
-
-private extension UIColor {
-    convenience init(rgb: Int) {
-        self.init(
-            red: CGFloat((rgb >> 16) & 0xFF) / 255.0,
-            green: CGFloat((rgb >> 8) & 0xFF) / 255.0,
-            blue: CGFloat(rgb & 0xFF) / 255.0,
-            alpha: 1.0
-        )
-    }
 }
