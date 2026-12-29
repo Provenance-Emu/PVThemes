@@ -12,19 +12,13 @@ import UIKit
 #else
 import AppKit
 #endif
-import HexColors
 
 public
 struct DarkThemePalette: UXThemePalette {
 
     enum Colors {
-#if canImport(UIKit)
-        static let lightBlue: UIColor   = #uiColor(0x18A9F7)
-        static let blueishGrey: UIColor = #uiColor(0x848489)
-        #else
-        static let lightBlue: UIColor   = #nsColor(0x18A9F7)
-        static let blueishGrey: UIColor = #nsColor(0x848489)
-        #endif
+        static let lightBlue: UIColor   = UIColor(rgb: 0x18A9F7)
+        static let blueishGrey: UIColor = UIColor(rgb: 0x848489)
     }
 
     public var name: String { "Provenance Dark" }

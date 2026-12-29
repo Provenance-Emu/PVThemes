@@ -34,16 +34,14 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/Provenance-Emu/PVLogging.git", .upToNextMinor(from: "1.0.1")),
         .package(url: "https://github.com/Provenance-Emu/PVCoreSDK.git", revision: "d5d70abd130d17c94cae0d6bb0a95831d31c5f1e"),
-
-        .package(url: "https://github.com/JoeMatt/HexColors.git", revision: "aeb67ac2a893606f5ec4f4a4a7dd1a9f1697c220"),
     ],
 
     // MARK: - Targets
     targets: (prebuilt ? [
         .binaryTarget(
             name: "PVThemes",
-            url: "https://github.com/Provenance-Emu/PVThemes/releases/download/1.0.0/PVThemes.xcframework.zip",
-            checksum: "d6ac0c6f04683af9fa753f199f8a723d0c0303dffd84774df4bc487cfe0ebe32"
+            url: "https://github.com/Provenance-Emu/PVThemes/releases/download/1.0.1/PVThemes.xcframework.zip",
+            checksum: "ee3afd21d1215bbf6dd8fc01c7775025696b0658572132d30878dbee9688a241"
         ),
         .target(name: "PVThemesPrivacy", resources: [.copy("PrivacyInfo.xcprivacy")]),
         .target(
@@ -53,7 +51,6 @@ let package = Package(
                 "PVThemesPrivacy",
                 "PVLogging",
                 .product(name: "PVSettings", package: "PVCoreSDK"),
-                "HexColors",
             ]
         )
     ] : [
@@ -63,7 +60,6 @@ let package = Package(
             dependencies: [
                 "PVLogging",
                 .product(name: "PVSettings", package: "PVCoreSDK"),
-                "HexColors",
             ],
             resources: [.copy("PrivacyInfo.xcprivacy")],
             linkerSettings: [

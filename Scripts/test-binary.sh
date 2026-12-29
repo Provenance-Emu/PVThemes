@@ -40,7 +40,7 @@ for attempt in {1..4}; do
 done
 jq -e --arg sha "$revision" '.pins[] | select(.identity == "pvthemes") | .state.revision == $sha' Package.resolved >/dev/null
 udid=$(xcrun simctl list devices available -j | jq -er '[.devices[] | .[] | select(.name | startswith("iPhone"))][0].udid')
-xcodebuild test -skipMacroValidation -scheme Consumer-Package -destination "id=$udid" \
+xcodebuild test -scheme Consumer-Package -destination "id=$udid" \
     -derivedDataPath "$client/dd" CODE_SIGNING_ALLOWED=NO
 find "$client/dd/Build/Products/Debug-iphonesimulator" -name PVThemes.framework | grep .
 find "$client/dd/Build/Products/Debug-iphonesimulator/ConsumerTests.xctest" -path '*PVThemesPrivacy.bundle/PrivacyInfo.xcprivacy' | grep .
